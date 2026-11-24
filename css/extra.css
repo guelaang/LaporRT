@@ -1,0 +1,234 @@
+/* =====================================================
+   LaporRT — Additional Styles (pages-extra features)
+   ===================================================== */
+
+/* ---- Announcement Card hover ---- */
+.ann-card {
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.ann-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Laporan Saya progress pill ---- */
+.report-progress-bar {
+  height: 4px;
+  background: var(--color-border);
+  overflow: hidden;
+  transition: width 0.6s ease;
+}
+
+/* ---- Admin Cetak print button ---- */
+@media print {
+  .top-navbar,
+  .bottom-nav,
+  .desktop-sidebar,
+  .install-banner,
+  .toast-container {
+    display: none !important;
+  }
+  .main-layout {
+    padding-top: 0 !important;
+  }
+}
+
+/* ---- Admin Settings danger zone highlight ---- */
+.danger-card {
+  border: 1.5px solid var(--color-danger);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* ---- Share button styles ---- */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ---- Pengumuman type colors ---- */
+.ann-info    { border-left-color: #3b82f6; }
+.ann-penting { border-left-color: #f59e0b; }
+.ann-darurat { border-left-color: #ef4444; }
+
+/* ---- Page content scroll fix ---- */
+.page-container {
+  min-height: calc(100vh - var(--navbar-height) - var(--bottomnav-height));
+}
+
+/* ---- Stat card clickable hover ---- */
+.stat-card[onclick] {
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stat-card[onclick]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Sidebar nav item with notification dot ---- */
+.sidebar-nav-item .nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-danger);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ---- Hero strip for My Activity ---- */
+.my-activity-strip {
+  margin: 0 1rem 0.75rem;
+  background: linear-gradient(135deg, var(--color-primary-pale), var(--color-primary-light));
+  border-radius: var(--radius-lg);
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: box-shadow var(--transition-fast);
+}
+
+.my-activity-strip:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Chip row with count badge ---- */
+.chip .chip-count {
+  background: var(--color-primary);
+  color: white;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  padding: 0 5px;
+  min-width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip.active .chip-count {
+  background: rgba(255,255,255,0.3);
+}
+
+/* ---- Report card with image overlay badge ---- */
+.report-card-image {
+  position: relative;
+}
+
+.report-card-image .img-overlay-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+/* ---- Pimpinan action bar in detail page ---- */
+.pimpinan-action-bar {
+  background: linear-gradient(135deg, var(--color-warning-light), rgba(245, 158, 11, 0.08));
+  border: 1.5px solid var(--color-warning);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---- Admin Table responsive ---- */
+@media (max-width: 767px) {
+  .admin-table th:nth-child(3),
+  .admin-table td:nth-child(3) {
+    display: none;
+  }
+}
+
+/* ---- Loading skeleton for cards ---- */
+.skeleton-card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  padding: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.skel-line {
+  height: 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+}
+
+.skel-line:last-child { margin-bottom: 0; }
+.skel-line-sm { height: 10px; }
+.skel-line-title { height: 18px; width: 70%; }
+.skel-img { height: 160px; border-radius: var(--radius-md); margin-bottom: 10px; }
+
+/* ---- Empty state with action button ---- */
+.empty-state .btn {
+  margin-top: 1.25rem;
+}
+
+/* ---- Notification item unread indicator ---- */
+.notif-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ---- Profile hero gradient variants ---- */
+.profile-hero.pimpinan {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+}
+
+.profile-hero.admin {
+  background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 50%, #a78bfa 100%);
+}
+
+/* ---- Naturally flowing, non-sticky page headers (Consistent with Linimasa & Jadwal) ---- */
+.page-header {
+  position: relative !important;
+  top: auto !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 0.875rem 1rem 0.25rem !important;
+  min-height: auto !important;
+  z-index: 1 !important;
+}
+
+.page-header-title {
+  font-size: 1.125rem !important;
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+}
+
+.page-header + .page-section,
+.page-header + form,
+.page-header + * .page-section {
+  padding-top: 0.5rem !important;
+}
+
+.profile-content {
+  margin-top: 0.75rem !important;
+}
+
+/* ---- Mobile safe area ---- */
+@supports (padding: max(0px)) {
+  .bottom-nav {
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+    height: calc(var(--bottomnav-height) + env(safe-area-inset-bottom));
+  }
+
+  .main-layout {
+    padding-bottom: calc(var(--bottomnav-height) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 768px) {
+  @supports (padding: max(0px)) {
+    .bottom-nav { display: none; }
+    .main-layout { padding-bottom: 0; }
+  }
+}
