@@ -40,8 +40,8 @@ const Ekspor = (() => {
     const iso = (d) => d.toISOString().slice(0, 10);
     document.getElementById('page-content').innerHTML = `
       <div class="page-section">
-        <h2 style="font-size:1.125rem;font-weight:800;margin-bottom:.75rem">📤 Ekspor & Rekap Musyawarah</h2>
-        <div class="card" style="margin-bottom:1rem"><div class="card-body" style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:end">
+        <h2 class="page-title" style="margin-bottom:0.875rem">📤 Ekspor & Rekap Musyawarah</h2>
+        <div class="card" style="margin-bottom:var(--grid-gap)"><div class="card-body" style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:end">
           <div><label class="form-label">Dari</label><input type="date" class="form-control" id="ex-from" value="${iso(start)}"></div>
           <div><label class="form-label">Sampai</label><input type="date" class="form-control" id="ex-to" value="${iso(today)}"></div>
           <button class="btn btn-primary" id="ex-apply">Terapkan</button>
@@ -65,8 +65,10 @@ const Ekspor = (() => {
           <div><b>${a.avgDays == null ? '-' : a.avgDays.toFixed(1)}</b><span>Rata-rata hari selesai</span></div>
           <div><b>${sch.length}</b><span>Kegiatan gotong royong</span></div>
         </div>
-        <div class="card" style="margin:1rem 0"><div class="card-body"><p class="section-title mb-3">Per Kategori</p><table class="mod-table"><tbody>${bars(a.byCat) || '<tr><td>Tidak ada data</td></tr>'}</tbody></table></div></div>
-        <div class="card" style="margin-bottom:1rem"><div class="card-body"><p class="section-title mb-3">Tren Bulanan</p><table class="mod-table"><tbody>${bars(Object.fromEntries(Object.entries(a.byMonth).sort()))}</tbody></table></div></div>
+        <div class="cards-grid-2" style="margin:var(--grid-gap) 0">
+          <div class="card"><div class="card-body"><p class="section-title mb-3">Per Kategori</p><table class="mod-table"><tbody>${bars(a.byCat) || '<tr><td>Tidak ada data</td></tr>'}</tbody></table></div></div>
+          <div class="card"><div class="card-body"><p class="section-title mb-3">Tren Bulanan</p><table class="mod-table"><tbody>${bars(Object.fromEntries(Object.entries(a.byMonth).sort()))}</tbody></table></div></div>
+        </div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           <button class="btn btn-secondary" id="ex-rep">⬇️ CSV Laporan</button>
           <button class="btn btn-secondary" id="ex-sch">⬇️ CSV Kehadiran Gotong Royong</button>

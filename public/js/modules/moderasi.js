@@ -76,8 +76,8 @@ const Moderasi = (() => {
     };
     document.getElementById('page-content').innerHTML = `
       <div class="page-section">
-        <div class="section-header"><h2 style="font-size:1.125rem;font-weight:800">🚩 Moderasi Laporan</h2><span class="badge badge-menunggu">${open.length} menunggu</span></div>
-        <div class="card" style="margin-bottom:1rem"><div class="card-body" style="overflow-x:auto"><table class="mod-table">
+        <div class="section-header"><h2 class="page-title">🚩 Moderasi Laporan</h2><span class="badge badge-menunggu">${open.length} menunggu</span></div>
+        <div class="card" style="margin-bottom:var(--grid-gap)"><div class="card-body" style="overflow-x:auto"><table class="mod-table">
           <thead><tr><th>Laporan</th><th>Dilaporkan oleh</th><th>Alasan</th><th>Waktu</th><th>Tindakan</th></tr></thead><tbody>
           ${open.length ? open.map(f => row(f, (ff, r) => r ? `
             <button class="btn btn-danger btn-sm" data-act="invalid" data-id="${ff.id}">Tidak valid</button>

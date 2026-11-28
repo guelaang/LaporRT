@@ -32,7 +32,7 @@ const Audit = (() => {
     const rows = getAll();
     document.getElementById('page-content').innerHTML = `
       <div class="page-section">
-        <div class="section-header"><h2 style="font-size:1.125rem;font-weight:800">🧾 Jejak Audit</h2>
+        <div class="section-header"><h2 class="page-title">🧾 Jejak Audit</h2>
           <span class="badge badge-gray">${rows.length} catatan</span></div>
         <div class="card"><div class="card-body" style="overflow-x:auto">
           <table class="mod-table"><thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Keterangan</th></tr></thead><tbody>

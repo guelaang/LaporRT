@@ -160,7 +160,7 @@ h5 { font-size: 0.875rem; font-weight: 600; line-height: 1.5; }
 
 /* Page sections */
 .page-section {
-  padding: 1.25rem 1.25rem;
+  padding: 1.125rem 1rem;
 }
 
 .section-header {
@@ -2022,11 +2022,11 @@ textarea.form-control {
 
 @media (min-width: 1024px) {
   :root {
-    --sidebar-width: 272px;
+    --sidebar-width: 256px;
   }
 
   .page-section {
-    padding: 1.5rem 1.75rem;
+    padding: 1.375rem 1.75rem;
   }
 
   .container {
@@ -2034,13 +2034,13 @@ textarea.form-control {
   }
 
   .home-hero {
-    padding: 2rem 1.75rem 2.5rem;
+    padding: 1.75rem 1.75rem 2rem;
   }
 }
 
 @media (min-width: 1280px) {
   :root {
-    --sidebar-width: 280px;
+    --sidebar-width: 264px;
   }
 
   .page-section {

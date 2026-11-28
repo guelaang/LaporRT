@@ -332,28 +332,30 @@ const Pages = (() => {
 
       <!-- Pinned Announcements -->
       ${pinnedAnn.length ? `
-        <div class="page-section" style="padding-bottom:0.5rem">
-          ${pinnedAnn.map(a => {
-            const tc = annTypeMap[a.type] || annTypeMap.info;
-            return `
-              <div style="background:${tc.bg};border-left:4px solid ${tc.border};border-radius:var(--radius-md);padding:0.75rem 1rem;margin-bottom:0.5rem;cursor:pointer"
-                   onclick="Router.navigate('/pengumuman')">
-                <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.3rem">
-                  <span>${tc.icon}</span>
-                  <span style="font-size:0.8rem;font-weight:700;color:${tc.border}">Pengumuman</span>
-                  <span style="font-size:0.7rem;color:var(--color-text-muted);margin-left:auto">${timeAgo(a.createdAt)}</span>
+        <div class="page-section">
+          <div class="cards-grid-2">
+            ${pinnedAnn.map(a => {
+              const tc = annTypeMap[a.type] || annTypeMap.info;
+              return `
+                <div style="background:${tc.bg};border-left:4px solid ${tc.border};border-radius:var(--radius-md);padding:0.875rem 1rem;cursor:pointer"
+                     onclick="Router.navigate('/pengumuman')">
+                  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem">
+                    <span>${tc.icon}</span>
+                    <span style="font-size:0.8rem;font-weight:700;color:${tc.border}">Pengumuman</span>
+                    <span style="font-size:0.7rem;color:var(--color-text-muted);margin-left:auto">${timeAgo(a.createdAt)}</span>
+                  </div>
+                  <p style="font-size:0.875rem;font-weight:600;margin-bottom:0.15rem">${Utils.esc(a.title)}</p>
+                  <p style="font-size:0.8rem;color:var(--color-text-secondary)">${truncate(a.content, 70)}</p>
                 </div>
-                <p style="font-size:0.875rem;font-weight:600;margin-bottom:0.1rem">${Utils.esc(a.title)}</p>
-                <p style="font-size:0.8rem;color:var(--color-text-secondary)">${truncate(a.content, 70)}</p>
-              </div>
-            `;
-          }).join('')}
+              `;
+            }).join('')}
+          </div>
         </div>
       ` : ''}
 
       <!-- Stats -->
-      <div class="page-section" ${pinnedAnn.length ? 'style="padding-top:0"' : ''}>
-        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-text-muted);margin-bottom:0.75rem">
+      <div class="page-section">
+        <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-text-muted);margin-bottom:0.875rem">
           📊 Rekap ${settings.rtName || 'RT'}
         </p>
         <div class="stats-grid">
@@ -382,22 +384,23 @@ const Pages = (() => {
 
       <!-- My Activity strip -->
       ${myReports.length ? `
-        <div style="margin:0 1rem 0.75rem;background:var(--gradient-soft);border-radius:var(--radius-lg);padding:0.875rem 1rem;border:1px solid var(--color-primary-light);display:flex;align-items:center;justify-content:space-between;cursor:pointer"
-             onclick="Router.navigate('/laporan-saya')">
-          <div>
-            <p style="font-size:0.75rem;font-weight:600;color:var(--color-primary);text-transform:uppercase;letter-spacing:0.4px">Laporan Saya</p>
-            <p style="font-size:1.25rem;font-weight:800;color:var(--color-primary-dark)">${myReports.length} laporan</p>
-          </div>
-          <div style="text-align:right">
-            <p style="font-size:0.75rem;color:var(--color-text-secondary)">${stats.selesai||0} selesai · ${stats.menunggu||0} menunggu</p>
-            <span style="font-size:0.8rem;color:var(--color-primary);font-weight:600">Lihat Semua →</span>
+        <div class="page-section">
+          <div class="my-activity-strip" onclick="Router.navigate('/laporan-saya')">
+            <div>
+              <p style="font-size:0.75rem;font-weight:600;color:var(--color-primary);text-transform:uppercase;letter-spacing:0.4px">Laporan Saya</p>
+              <p style="font-size:1.25rem;font-weight:800;color:var(--color-primary-dark)">${myReports.length} laporan</p>
+            </div>
+            <div style="text-align:right">
+              <p style="font-size:0.75rem;color:var(--color-text-secondary)">${stats.selesai||0} selesai · ${stats.menunggu||0} menunggu</p>
+              <span style="font-size:0.8rem;color:var(--color-primary);font-weight:600">Lihat Semua →</span>
+            </div>
           </div>
         </div>
       ` : ''}
 
       <!-- Quick Actions -->
-      <div class="page-section" style="padding-top:0.25rem">
-        <p class="section-title mb-3">🚀 Aksi Cepat</p>
+      <div class="page-section">
+        <p class="section-title" style="margin-bottom:0.875rem">🚀 Aksi Cepat</p>
         <div class="quick-actions">
           <button class="quick-action-btn" onclick="Router.navigate('/buat-laporan')">
             <div class="qa-icon" style="background:var(--color-danger-light)">${Icons.get('megaphone')}</div>
@@ -420,7 +423,7 @@ const Pages = (() => {
 
       <!-- Upcoming schedule -->
       ${upcoming ? `
-      <div class="page-section" style="padding-top:0">
+      <div class="page-section">
         <div class="section-header">
           <h2 class="section-title">📅 Jadwal Mendatang</h2>
           <button class="btn btn-ghost btn-sm" onclick="Router.navigate('/jadwal')">Lihat Semua →</button>
@@ -430,54 +433,51 @@ const Pages = (() => {
       ` : ''}
 
       <!-- Recent Reports -->
-      <div class="page-section" style="padding-top:0">
+      <div class="page-section">
         <div class="section-header">
           <h2 class="section-title">📰 Laporan Terbaru</h2>
           <button class="btn btn-ghost btn-sm" onclick="Router.navigate('/laporan')">Lihat Semua →</button>
         </div>
         ${recentReports.length ? `
-          <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div class="cards-grid-2">
             ${recentReports.map(r => renderReportCard(r)).join('')}
           </div>
         ` : `<div class="empty-state"><div class="empty-icon">📭</div><p class="empty-title">Belum ada laporan</p></div>`}
       </div>
 
-      ${Auth.isPimpinan() ? `
-      <!-- Pimpinan Panel -->
-      <div class="page-section" style="padding-top:0">
-        <div class="card" style="border-left:4px solid var(--color-warning)">
-          <div class="card-body">
-            <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.5rem">🛡️ Panel Pimpinan</h3>
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.875rem">
-              ${stats.menunggu || 0} laporan menunggu tindak lanjut Anda.
-            </p>
-            <button class="btn btn-primary btn-sm" onclick="Router.navigate('/kelola-laporan')">
-              Kelola Laporan →
-            </button>
-          </div>
-        </div>
-      </div>
-      ` : ''}
-
-      ${Auth.isAdmin() ? `
-      <!-- Admin Panel -->
-      <div class="page-section" style="padding-top:0">
-        <div class="card" style="border-left:4px solid var(--color-purple)">
-          <div class="card-body">
-            <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.5rem">⚙️ Panel Admin</h3>
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.875rem">
-              Kelola pengguna, kategori, dan pantau sistem.
-            </p>
-            <div class="flex gap-2">
-              <button class="btn btn-primary btn-sm" onclick="Router.navigate('/admin/pengguna')">Kelola Pengguna</button>
-              <button class="btn btn-secondary btn-sm" onclick="Router.navigate('/admin/rekap')">Rekap Aktivitas</button>
+      ${(Auth.isPimpinan() || Auth.isAdmin()) ? `
+      <div class="page-section">
+        <div class="cards-grid-2">
+          ${Auth.isPimpinan() ? `
+            <div class="card" style="border-left:4px solid var(--color-warning)">
+              <div class="card-body">
+                <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.5rem">🛡️ Panel Pimpinan</h3>
+                <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.875rem">
+                  ${stats.menunggu || 0} laporan menunggu tindak lanjut Anda.
+                </p>
+                <button class="btn btn-primary btn-sm" onclick="Router.navigate('/kelola-laporan')">
+                  Kelola Laporan →
+                </button>
+              </div>
             </div>
-          </div>
+          ` : ''}
+          ${Auth.isAdmin() ? `
+            <div class="card" style="border-left:4px solid var(--color-purple)">
+              <div class="card-body">
+                <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.5rem">⚙️ Panel Admin</h3>
+                <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.875rem">
+                  Kelola pengguna, kategori, dan pantau sistem.
+                </p>
+                <div class="flex gap-2">
+                  <button class="btn btn-primary btn-sm" onclick="Router.navigate('/admin/pengguna')">Kelola Pengguna</button>
+                  <button class="btn btn-secondary btn-sm" onclick="Router.navigate('/admin/rekap')">Rekap Aktivitas</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       </div>
       ` : ''}
-
-      <div style="height:1rem"></div>
     `);
 
     // Hero search
@@ -535,12 +535,12 @@ const Pages = (() => {
         listEl.innerHTML = `<div class="empty-state"><div class="empty-icon">🔎</div><h3 class="empty-title">Tidak ada laporan</h3><p class="empty-desc">Belum ada laporan yang sesuai dengan filter yang dipilih.</p></div>`;
         return;
       }
-      listEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:0.75rem">${reports.map(r => renderReportCard(r)).join('')}</div>`;
+      listEl.innerHTML = `<div class="cards-grid">${reports.map(r => renderReportCard(r)).join('')}</div>`;
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
-        <h2 style="font-size:1.125rem;font-weight:800;margin-bottom:0.875rem">📰 Lini Masa Laporan</h2>
+      <div class="page-section page-title-section">
+        <h2 class="page-title" style="margin-bottom:0.875rem">📰 Lini Masa Laporan</h2>
         <!-- Search -->
         <div class="search-bar mb-3">
           <span class="search-icon">🔍</span>
@@ -560,7 +560,7 @@ const Pages = (() => {
           ${categories.map(c => `<div class="chip" data-cat="${c.id}">${c.icon} ${Utils.esc(c.name)}</div>`).join('')}
         </div>
       </div>
-      <div class="page-section" id="report-list" style="padding-top:0.75rem">
+      <div class="page-section" id="report-list">
         <div class="loading-screen"><div class="spinner"></div></div>
       </div>
     `);
@@ -632,21 +632,19 @@ const Pages = (() => {
     const currentStepIdx = statusSteps.findIndex(s => s.key === report.status);
 
     html(content(), `
-      <div class="detail-page">
-        <!-- Back + Actions (Consistent with Linimasa & Jadwal) -->
-        <div class="page-section" style="padding-bottom:0.5rem">
-          <div class="section-header" style="margin-bottom:0">
-            <h2 style="font-size:1.125rem;font-weight:800;margin:0">Detail Laporan</h2>
-            ${(isOwner && report.status === 'menunggu') || Auth.isAdmin() ? `
-              <div class="relative">
-                <button class="btn btn-ghost btn-icon" id="report-menu-btn">⋮</button>
-                <div class="dropdown-menu hidden" id="report-dropdown">
-                  ${isOwner && report.status === 'menunggu' ? `<div class="dropdown-item" id="edit-report-btn">✏️ Edit Laporan</div>` : ''}
-                  ${Auth.isAdmin() ? `<div class="dropdown-item danger" id="delete-report-btn">🗑️ Hapus Laporan</div>` : ''}
-                </div>
+      <div class="page-section detail-page">
+        <!-- Back + Actions -->
+        <div class="section-header">
+          <h2 class="page-title">Detail Laporan</h2>
+          ${(isOwner && report.status === 'menunggu') || Auth.isAdmin() ? `
+            <div class="relative">
+              <button class="btn btn-ghost btn-icon" id="report-menu-btn">⋮</button>
+              <div class="dropdown-menu hidden" id="report-dropdown">
+                ${isOwner && report.status === 'menunggu' ? `<div class="dropdown-item" id="edit-report-btn">✏️ Edit Laporan</div>` : ''}
+                ${Auth.isAdmin() ? `<div class="dropdown-item danger" id="delete-report-btn">🗑️ Hapus Laporan</div>` : ''}
               </div>
-            ` : ''}
-          </div>
+            </div>
+          ` : ''}
         </div>
 
         <!-- Image -->
@@ -854,7 +852,7 @@ const Pages = (() => {
 
     html(content(), `
       <div class="page-section">
-        <h2 style="margin:0 0 1rem">📢 Buat Laporan Baru</h2>
+        <h2 class="page-title" style="margin-bottom:0.875rem">📢 Buat Laporan Baru</h2>
         <form id="report-form" novalidate>
           <div class="form-group">
             <label class="form-label">Judul Laporan <span class="required">*</span></label>
@@ -1050,22 +1048,22 @@ const Pages = (() => {
     const done = schedules.filter(s => s.status === 'done');
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
-        <div class="section-header">
-          <h2 style="font-size:1.125rem;font-weight:800">📅 Jadwal Gotong Royong</h2>
+      <div class="page-section page-title-section">
+        <div class="section-header" style="margin-bottom:0">
+          <h2 class="page-title">📅 Jadwal Gotong Royong</h2>
           ${Auth.isPimpinan() ? `<button class="btn btn-primary btn-sm" id="add-schedule-btn">+ Buat Jadwal</button>` : ''}
         </div>
       </div>
 
       ${upcoming.length ? `
-        <div class="page-section" style="padding-top:0">
-          <p class="section-title mb-3">🔜 Jadwal Mendatang</p>
-          <div style="display:flex;flex-direction:column;gap:0.75rem" id="upcoming-list">
+        <div class="page-section">
+          <p class="section-title" style="margin-bottom:0.875rem">🔜 Jadwal Mendatang</p>
+          <div class="cards-grid-2" id="upcoming-list">
             ${upcoming.map(s => renderScheduleCard(s, user.id)).join('')}
           </div>
         </div>
       ` : `
-        <div class="page-section" style="padding-top:0">
+        <div class="page-section">
           <div class="empty-state">
             <div class="empty-icon">📅</div>
             <h3 class="empty-title">Belum ada jadwal</h3>
@@ -1078,8 +1076,8 @@ const Pages = (() => {
       ${done.length ? `
         <div class="divider"></div>
         <div class="page-section">
-          <p class="section-title mb-3" style="color:var(--color-text-muted)">✅ Riwayat Kegiatan</p>
-          <div style="display:flex;flex-direction:column;gap:0.75rem" id="done-list">
+          <p class="section-title" style="color:var(--color-text-muted);margin-bottom:0.875rem">✅ Riwayat Kegiatan</p>
+          <div class="cards-grid-2" id="done-list">
             ${done.map(s => renderScheduleCard(s, null)).join('')}
           </div>
         </div>
@@ -1287,10 +1285,10 @@ const Pages = (() => {
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
-        <h2 style="font-size:1.125rem;font-weight:800;margin:0">🛡️ Kelola Laporan</h2>
+      <div class="page-section page-title-section">
+        <h2 class="page-title">🛡️ Kelola Laporan</h2>
       </div>
-      <div class="page-section" style="padding-top:0.5rem">
+      <div class="page-section">
         <div class="search-bar mb-3">
           <span class="search-icon">🔍</span>
           <input type="text" id="kelola-search" placeholder="Cari laporan...">
@@ -1343,20 +1341,21 @@ const Pages = (() => {
     const settings = DB.Settings.get();
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
-        <h2 style="font-size:1.125rem;font-weight:800;margin-bottom:0.875rem">👤 Profil Saya</h2>
-        <div class="profile-hero" style="border-radius:var(--radius-lg);padding:1.25rem 1rem">
+      <div class="page-section page-title-section">
+        <h2 class="page-title">👤 Profil Saya</h2>
+      </div>
+
+      <div class="page-section">
+        <div class="profile-hero">
           <div class="profile-avatar">${Utils.initials(user.name)}</div>
           <h2 class="profile-name">${Utils.esc(user.name)}</h2>
           <div class="profile-role-badge"><span>${Utils.roleLabel(user.role)}</span></div>
           <p style="font-size:0.8125rem;opacity:0.85;margin-top:0.5rem">${Utils.esc(user.email)}</p>
           ${user.jabatan ? `<p style="font-size:0.8125rem;opacity:0.75">${Utils.esc(user.jabatan)}</p>` : ''}
         </div>
-      </div>
 
-      <div class="page-section" style="padding-top:0">
         <!-- Stats -->
-        <div class="card mb-4">
+        <div class="card" style="margin-bottom:var(--grid-gap)">
           <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">📊 Laporan Saya</h3></div>
           <div class="card-body">
             <div class="stats-grid">
@@ -1368,92 +1367,93 @@ const Pages = (() => {
           </div>
         </div>
 
-        <!-- Info Card -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">👤 Informasi Akun</h3>
-            <button class="btn btn-outline btn-sm" id="edit-profile-btn">✏️ Edit</button>
+        <div class="cards-grid-2" style="margin-bottom:var(--grid-gap)">
+          <!-- Info Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">👤 Informasi Akun</h3>
+              <button class="btn btn-outline btn-sm" id="edit-profile-btn">✏️ Edit</button>
+            </div>
+            <div class="card-body">
+              ${[
+                ['📱 No. HP', user.phone || '-'],
+                ['🏠 Alamat', user.address || '-'],
+                ['🏘️ RT/RW', `${user.rt || '-'} / ${user.rw || '-'}`],
+                ['🗓️ Bergabung', Utils.formatDate(user.createdAt)],
+              ].map(([label, val]) => `
+                <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
+                  <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${label}</span>
+                  <span style="font-size:0.8125rem;font-weight:600">${val}</span>
+                </div>
+              `).join('')}
+            </div>
           </div>
-          <div class="card-body">
-            ${[
-              ['📱 No. HP', user.phone || '-'],
-              ['🏠 Alamat', user.address || '-'],
-              ['🏘️ RT/RW', `${user.rt || '-'} / ${user.rw || '-'}`],
-              ['🗓️ Bergabung', Utils.formatDate(user.createdAt)],
-            ].map(([label, val]) => `
-              <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
-                <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${label}</span>
-                <span style="font-size:0.8125rem;font-weight:600">${val}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
 
-        <!-- Theme & Appearance -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">🎨 Tema Tampilan</h3>
+          <!-- Theme & Appearance -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">🎨 Tema Tampilan</h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.75rem">
+                Pilih mode tampilan sesuai preferensi Anda atau sinkronkan otomatis dengan tema perangkat.
+              </p>
+              ${Theme.renderSelectorHTML()}
+            </div>
           </div>
-          <div class="card-body">
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.75rem">
-              Pilih mode tampilan sesuai preferensi Anda atau sinkronkan otomatis dengan tema perangkat.
-            </p>
-            ${Theme.renderSelectorHTML()}
-          </div>
-        </div>
 
-        <!-- Settings area -->
-        <div class="card mb-4">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">⚙️ Menu & Pengaturan</h3></div>
-          <div class="">
-            <div class="list-item" onclick="Router.navigate('/laporan-saya')">
-              <div class="list-item-icon" style="background:var(--color-primary-light)">📋</div>
-              <div class="list-item-content">
-                <div class="list-item-title">Laporan Saya</div>
-                <div class="list-item-subtitle">${myReports.length} laporan telah dikirim</div>
+          <!-- Settings area -->
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">⚙️ Menu & Pengaturan</h3></div>
+            <div class="">
+              <div class="list-item" onclick="Router.navigate('/laporan-saya')">
+                <div class="list-item-icon" style="background:var(--color-primary-light)">📋</div>
+                <div class="list-item-content">
+                  <div class="list-item-title">Laporan Saya</div>
+                  <div class="list-item-subtitle">${myReports.length} laporan telah dikirim</div>
+                </div>
+                <div class="list-item-action">›</div>
               </div>
-              <div class="list-item-action">›</div>
-            </div>
-            <div class="list-item" onclick="Router.navigate('/pengumuman')">
-              <div class="list-item-icon" style="background:var(--color-warning-light)">📢</div>
-              <div class="list-item-content">
-                <div class="list-item-title">Pengumuman RT</div>
-                <div class="list-item-subtitle">Informasi & pengumuman warga</div>
+              <div class="list-item" onclick="Router.navigate('/pengumuman')">
+                <div class="list-item-icon" style="background:var(--color-warning-light)">📢</div>
+                <div class="list-item-content">
+                  <div class="list-item-title">Pengumuman RT</div>
+                  <div class="list-item-subtitle">Informasi & pengumuman warga</div>
+                </div>
+                <div class="list-item-action">›</div>
               </div>
-              <div class="list-item-action">›</div>
-            </div>
-            <div class="list-item" onclick="Router.navigate('/notifikasi')">
-              <div class="list-item-icon" style="background:var(--color-info-light)">🔔</div>
-              <div class="list-item-content">
-                <div class="list-item-title">Notifikasi</div>
-                <div class="list-item-subtitle">Lihat semua pemberitahuan</div>
+              <div class="list-item" onclick="Router.navigate('/notifikasi')">
+                <div class="list-item-icon" style="background:var(--color-info-light)">🔔</div>
+                <div class="list-item-content">
+                  <div class="list-item-title">Notifikasi</div>
+                  <div class="list-item-subtitle">Lihat semua pemberitahuan</div>
+                </div>
+                <div class="list-item-action">›</div>
               </div>
-              <div class="list-item-action">›</div>
-            </div>
-            <div class="list-item" onclick="showChangePassword()">
-              <div class="list-item-icon" style="background:var(--color-purple-light)">🔒</div>
-              <div class="list-item-content">
-                <div class="list-item-title">Ganti Password</div>
-                <div class="list-item-subtitle">Perbarui keamanan akun</div>
+              <div class="list-item" onclick="showChangePassword()">
+                <div class="list-item-icon" style="background:var(--color-purple-light)">🔒</div>
+                <div class="list-item-content">
+                  <div class="list-item-title">Ganti Password</div>
+                  <div class="list-item-subtitle">Perbarui keamanan akun</div>
+                </div>
+                <div class="list-item-action">›</div>
               </div>
-              <div class="list-item-action">›</div>
             </div>
           </div>
-        </div>
 
-        <!-- Org info -->
-        <div class="card mb-4" style="border-left:4px solid var(--color-primary)">
-          <div class="card-body">
-            <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-text-muted);margin-bottom:0.5rem">🏘️ Wilayah</p>
-            <p style="font-weight:700">${settings.rtName || 'RT 05'} / ${settings.rwName || 'RW 02'}</p>
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary)">${settings.kelurahan || '-'}, ${settings.kecamatan || '-'}</p>
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary)">${settings.kota || '-'}</p>
+          <!-- Org info -->
+          <div class="card" style="border-left:4px solid var(--color-primary)">
+            <div class="card-body">
+              <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--color-text-muted);margin-bottom:0.5rem">🏘️ Wilayah</p>
+              <p style="font-weight:700">${settings.rtName || 'RT 05'} / ${settings.rwName || 'RW 02'}</p>
+              <p style="font-size:0.8125rem;color:var(--color-text-secondary)">${settings.kelurahan || '-'}, ${settings.kecamatan || '-'}</p>
+              <p style="font-size:0.8125rem;color:var(--color-text-secondary)">${settings.kota || '-'}</p>
+            </div>
           </div>
         </div>
 
         <!-- Logout -->
         <button class="btn btn-danger btn-full" id="logout-btn">🚪 Keluar dari Akun</button>
-        <div style="height:1.5rem"></div>
       </div>
     `);
 
@@ -1567,13 +1567,13 @@ const Pages = (() => {
     if (badge) badge.style.display = 'none';
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
+      <div class="page-section page-title-section">
         <div class="section-header" style="margin-bottom:0">
-          <h2 style="font-size:1.125rem;font-weight:800;margin:0">🔔 Notifikasi</h2>
+          <h2 class="page-title">🔔 Notifikasi</h2>
           ${notifs.length ? `<button class="btn btn-ghost btn-sm" id="clear-notif-btn">Hapus Semua</button>` : ''}
         </div>
       </div>
-      <div class="page-section" style="padding-top:0.5rem" id="notif-list">
+      <div class="page-section notif-list" id="notif-list">
         ${notifs.length ? notifs.map(n => `
           <div class="list-item" style="${!n.read ? 'background:var(--color-primary-pale)' : ''}">
             <div class="list-item-icon" style="background:${
@@ -1642,10 +1642,10 @@ const Pages = (() => {
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
-        <h2 style="font-size:1.125rem;font-weight:800;margin:0">👥 Kelola Pengguna</h2>
+      <div class="page-section page-title-section">
+        <h2 class="page-title">👥 Kelola Pengguna</h2>
       </div>
-      <div class="page-section" style="padding-top:0.5rem">
+      <div class="page-section">
         <div class="search-bar mb-3">
           <span class="search-icon">🔍</span>
           <input type="text" id="user-search" placeholder="Cari pengguna...">
@@ -1721,9 +1721,9 @@ const Pages = (() => {
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
+      <div class="page-section page-title-section">
         <div class="section-header" style="margin-bottom:0">
-          <h2 style="font-size:1.125rem;font-weight:800;margin:0">🏷️ Kelola Kategori</h2>
+          <h2 class="page-title">🏷️ Kelola Kategori</h2>
           <button class="btn btn-primary btn-sm" id="add-cat-btn">+ Tambah</button>
         </div>
       </div>
@@ -1799,12 +1799,12 @@ const Pages = (() => {
     const totalParticipants = schedules.reduce((acc, s) => acc + (s.participants || []).length, 0);
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0">
-        <h2 style="font-size:1.125rem;font-weight:800;margin:0">📊 Rekap Aktivitas</h2>
+      <div class="page-section page-title-section">
+        <h2 class="page-title">📊 Rekap Aktivitas</h2>
       </div>
 
       <div class="page-section">
-        <p class="section-title mb-3">🏘️ Ringkasan Umum</p>
+        <p class="section-title" style="margin-bottom:0.875rem">🏘️ Ringkasan Umum</p>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-icon stat-icon-blue">👥</div><div class="stat-value">${users.length}</div><div class="stat-label">Total Pengguna</div></div>
           <div class="stat-card"><div class="stat-icon stat-icon-orange">${Icons.get('clipboard')}</div><div class="stat-value">${reports.length}</div><div class="stat-label">Total Laporan</div></div>
@@ -1813,83 +1813,85 @@ const Pages = (() => {
         </div>
       </div>
 
-      <div class="page-section" style="padding-top:0">
-        <div class="card mb-4">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">📊 Status Laporan</h3></div>
-          <div class="card-body">
-            ${['menunggu','ditinjau','diproses','selesai','ditolak'].map(s => {
-              const count = stats[s] || 0;
-              const pct = reports.length ? Math.round(count / reports.length * 100) : 0;
-              return `
-                <div style="margin-bottom:0.875rem">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem">
-                    <span style="font-size:0.8125rem;font-weight:600">${Utils.statusIcon(s)} ${Utils.statusLabel(s)}</span>
-                    <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} (${pct}%)</span>
+      <div class="page-section">
+        <div class="cards-grid-2">
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">📊 Status Laporan</h3></div>
+            <div class="card-body">
+              ${['menunggu','ditinjau','diproses','selesai','ditolak'].map(s => {
+                const count = stats[s] || 0;
+                const pct = reports.length ? Math.round(count / reports.length * 100) : 0;
+                return `
+                  <div style="margin-bottom:0.875rem">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.25rem">
+                      <span style="font-size:0.8125rem;font-weight:600">${Utils.statusIcon(s)} ${Utils.statusLabel(s)}</span>
+                      <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} (${pct}%)</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
                   </div>
-                  <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-                </div>
-              `;
-            }).join('')}
+                `;
+              }).join('')}
+            </div>
           </div>
-        </div>
 
-        <div class="card mb-4">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">🏷️ Laporan per Kategori</h3></div>
-          <div class="card-body">
-            ${catStats.map(c => `
-              <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
-                <span style="font-size:1.25rem">${c.icon}</span>
-                <div style="flex:1">
-                  <div style="display:flex;justify-content:space-between;margin-bottom:0.2rem">
-                    <span style="font-size:0.8125rem;font-weight:600">${Utils.esc(c.name)}</span>
-                    <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${Utils.esc(c.count)}</span>
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">🏷️ Laporan per Kategori</h3></div>
+            <div class="card-body">
+              ${catStats.map(c => `
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
+                  <span style="font-size:1.25rem">${c.icon}</span>
+                  <div style="flex:1">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:0.2rem">
+                      <span style="font-size:0.8125rem;font-weight:600">${Utils.esc(c.name)}</span>
+                      <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${Utils.esc(c.count)}</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${reports.length ? Math.round(c.count / reports.length * 100) : 0}%;background:${c.color}"></div></div>
                   </div>
-                  <div class="progress-bar"><div class="progress-fill" style="width:${reports.length ? Math.round(c.count / reports.length * 100) : 0}%;background:${c.color}"></div></div>
                 </div>
-              </div>
-            `).join('')}
+              `).join('')}
+            </div>
           </div>
-        </div>
 
-        <div class="card mb-4">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">🏆 Pelapor Terbanyak</h3></div>
-          <div class="">
-            ${topReporters.map((r, i) => `
-              <div class="list-item">
-                <div style="width:28px;height:28px;border-radius:50%;background:var(--color-primary-gradient);color:white;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800">${i + 1}</div>
-                <div class="list-item-content"><div class="list-item-title">${Utils.esc(r.name)}</div></div>
-                <span class="badge badge-primary">${Utils.esc(r.count)} laporan</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="card mb-4">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">👥 Peran Pengguna</h3></div>
-          <div class="card-body">
-            ${['warga','pimpinan','admin'].map(role => {
-              const count = users.filter(u => u.role === role).length;
-              return `
-                <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
-                  <span class="badge ${Utils.roleBadgeClass(role)}">${Utils.roleLabel(role)}</span>
-                  <span style="font-weight:700">${count} akun</span>
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">🏆 Pelapor Terbanyak</h3></div>
+            <div class="">
+              ${topReporters.map((r, i) => `
+                <div class="list-item">
+                  <div style="width:28px;height:28px;border-radius:50%;background:var(--color-primary-gradient);color:white;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800">${i + 1}</div>
+                  <div class="list-item-content"><div class="list-item-title">${Utils.esc(r.name)}</div></div>
+                  <span class="badge badge-primary">${Utils.esc(r.count)} laporan</span>
                 </div>
-              `;
-            }).join('')}
+              `).join('')}
+            </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">📅 Gotong Royong</h3></div>
-          <div class="card-body">
-            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
-              <span style="font-size:0.875rem">Total Jadwal</span><strong>${schedules.length}</strong>
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">👥 Peran Pengguna</h3></div>
+            <div class="card-body">
+              ${['warga','pimpinan','admin'].map(role => {
+                const count = users.filter(u => u.role === role).length;
+                return `
+                  <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
+                    <span class="badge ${Utils.roleBadgeClass(role)}">${Utils.roleLabel(role)}</span>
+                    <span style="font-weight:700">${count} akun</span>
+                  </div>
+                `;
+              }).join('')}
             </div>
-            <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
-              <span style="font-size:0.875rem">Jadwal Mendatang</span><strong>${schedules.filter(s => s.status === 'upcoming').length}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;padding:0.5rem 0">
-              <span style="font-size:0.875rem">Total Partisipasi</span><strong>${totalParticipants} warga</strong>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h3 style="font-size:0.9375rem;font-weight:700">📅 Gotong Royong</h3></div>
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
+                <span style="font-size:0.875rem">Total Jadwal</span><strong>${schedules.length}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-bottom:1px solid var(--color-border)">
+                <span style="font-size:0.875rem">Jadwal Mendatang</span><strong>${schedules.filter(s => s.status === 'upcoming').length}</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:0.5rem 0">
+                <span style="font-size:0.875rem">Total Partisipasi</span><strong>${totalParticipants} warga</strong>
+              </div>
             </div>
           </div>
         </div>

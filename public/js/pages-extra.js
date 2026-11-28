@@ -36,9 +36,9 @@ const PagesExtra = (() => {
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
+      <div class="page-section page-title-section">
         <div class="section-header" style="margin-bottom:0">
-          <h2 style="font-size:1.125rem;font-weight:800;margin:0">📢 Pengumuman RT</h2>
+          <h2 class="page-title">📢 Pengumuman RT</h2>
           ${Auth.isPimpinan()
           ? `<button class="btn btn-primary btn-sm" id="add-ann-btn">+ Buat</button>`
           : ''}
@@ -46,11 +46,11 @@ const PagesExtra = (() => {
       </div>
 
       <div class="page-section">
-        ${list.length ? list.map(a => {
+        ${list.length ? `<div class="cards-grid-2">${list.map(a => {
           const tc = typeMap[a.type] || typeMap.info;
           const updated = a.updatedAt ? `· Diedit ${timeAgo(a.updatedAt)}` : '';
           return `
-            <div class="card mb-3 ann-card" data-id="${a.id}"
+            <div class="card ann-card" data-id="${a.id}"
                  style="border-left:4px solid ${tc.border}; cursor:default">
               <div class="card-body">
                 <div class="flex items-center justify-between mb-2">
@@ -73,14 +73,14 @@ const PagesExtra = (() => {
                 </div>
                 <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.5rem;line-height:1.4">${Utils.esc(a.title)}</h3>
                 <p style="font-size:0.875rem;color:var(--color-text-secondary);line-height:1.7;white-space:pre-wrap">${Utils.esc(a.content)}</p>
-                <div style="font-size:0.72rem;color:var(--color-text-muted);margin-top:0.75rem;padding-top:0.625rem;border-top:1px solid var(--color-border);display:flex;gap:0.75rem">
+                <div style="font-size:0.72rem;color:var(--color-text-muted);margin-top:auto;padding-top:0.75rem;border-top:1px solid var(--color-border);display:flex;gap:0.75rem">
                   <span>🕐 ${timeAgo(a.createdAt)} ${updated}</span>
                   <span>✍️ ${a.creatorName || 'Pimpinan RT'}</span>
                 </div>
               </div>
             </div>
           `;
-        }).join('') : `
+        }).join('')}</div>` : `
           <div class="empty-state">
             <div class="empty-icon">📢</div>
             <h3 class="empty-title">Belum ada pengumuman</h3>
@@ -202,14 +202,14 @@ const PagesExtra = (() => {
         return;
       }
 
-      listEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:0.75rem">` +
+      listEl.innerHTML = `<div class="cards-grid">` +
         list.map(r => `
-          <div class="card" style="overflow:hidden">
+          <div class="card" style="overflow:hidden;display:flex;flex-direction:column">
             ${r.image
-              ? `<img src="${r.image}" style="width:100%;height:120px;object-fit:cover">`
+              ? `<img src="${r.image}" style="width:100%;height:150px;object-fit:cover">`
               : ''
             }
-            <div class="card-body" style="padding:0.875rem">
+            <div class="card-body" style="padding:1rem;flex:1;display:flex;flex-direction:column">
               <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap;gap:0.4rem">
                 <div class="flex gap-2" style="flex-wrap:wrap">
                   <span class="badge ${statusBadgeClass(r.status)}">${statusIcon(r.status)} ${statusLabel(r.status)}</span>
@@ -217,11 +217,11 @@ const PagesExtra = (() => {
                 </div>
                 <span style="font-size:0.72rem;color:var(--color-text-muted)">${timeAgo(r.createdAt)}</span>
               </div>
-              <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.3rem;line-height:1.4">${Utils.esc(r.title)}</h3>
-              <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.75rem">
+              <h3 style="font-size:0.9375rem;font-weight:700;margin-bottom:0.35rem;line-height:1.4">${Utils.esc(r.title)}</h3>
+              <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.875rem">
                 📍 ${Utils.esc(r.location)}
               </p>
-              <div class="flex gap-2">
+              <div class="flex gap-2" style="margin-top:auto">
                 <button class="btn btn-primary btn-sm" style="flex:1" onclick="Router.navigate('/laporan/${r.id}')">
                   👁️ Lihat Detail
                 </button>
@@ -244,15 +244,15 @@ const PagesExtra = (() => {
     };
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0.5rem">
+      <div class="page-section page-title-section">
         <div class="section-header" style="margin-bottom:0">
-          <h2 style="font-size:1.125rem;font-weight:800;margin:0">📋 Laporan Saya</h2>
+          <h2 class="page-title">📋 Laporan Saya</h2>
           <button class="btn btn-primary btn-sm" onclick="Router.navigate('/buat-laporan')">+ Buat</button>
         </div>
       </div>
 
       <!-- Stat cards -->
-      <div class="page-section" style="padding-bottom:0.5rem">
+      <div class="page-section">
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-icon stat-icon-blue">📋</div><div class="stat-value">${all.length}</div><div class="stat-label">Total</div></div>
           <div class="stat-card"><div class="stat-icon stat-icon-orange">⏳</div><div class="stat-value">${stats.menunggu||0}</div><div class="stat-label">Menunggu</div></div>
@@ -262,7 +262,7 @@ const PagesExtra = (() => {
       </div>
 
       <!-- Filter chips -->
-      <div class="page-section" style="padding-top:0;padding-bottom:0.5rem">
+      <div class="page-section">
         <div class="chip-row">
           <div class="chip active" data-mf="semua">🗂️ Semua</div>
           <div class="chip" data-mf="menunggu">⏳ Menunggu</div>
@@ -274,7 +274,7 @@ const PagesExtra = (() => {
       </div>
 
       <!-- List -->
-      <div class="page-section" id="my-report-list" style="padding-top:0.5rem"></div>
+      <div class="page-section" id="my-report-list"></div>
     `);
 
     renderList('semua');
@@ -366,157 +366,158 @@ const PagesExtra = (() => {
     const totalAnns     = DB.Pengumuman.getAll().length;
 
     html(content(), `
-      <div class="page-section" style="padding-bottom:0">
-        <h2 style="font-size:1.125rem;font-weight:800;margin:0">⚙️ Pengaturan Sistem</h2>
+      <div class="page-section page-title-section">
+        <h2 class="page-title">⚙️ Pengaturan Sistem</h2>
       </div>
 
       <div class="page-section">
+        <div class="cards-grid-2">
 
-        <!-- Theme Selection Card -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">🎨 Tema & Tampilan Antarmuka</h3>
+          <!-- Theme Selection Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">🎨 Tema & Tampilan Antarmuka</h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.75rem">
+                Atur preferensi warna antarmuka sistem. Mode Otomatis akan menyesuaikan tema gelap atau terang secara dinamis mengikuti sistem OS perangkat Anda.
+              </p>
+              ${Theme.renderSelectorHTML()}
+            </div>
           </div>
-          <div class="card-body">
-            <p style="font-size:0.8125rem;color:var(--color-text-secondary);margin-bottom:0.75rem">
-              Atur preferensi warna antarmuka sistem. Mode Otomatis akan menyesuaikan tema gelap atau terang secara dinamis mengikuti sistem OS perangkat Anda.
-            </p>
-            ${Theme.renderSelectorHTML()}
-          </div>
-        </div>
 
-        <!-- RT Info Card -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">🏘️ Informasi Wilayah</h3>
-          </div>
-          <div class="card-body">
-            <form id="settings-form">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
-                <div class="form-group">
-                  <label class="form-label">Nama RT</label>
-                  <input class="form-control" id="set-rt" value="${settings.rtName || 'RT 05'}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nama RW</label>
-                  <input class="form-control" id="set-rw" value="${settings.rwName || 'RW 02'}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kelurahan</label>
-                <input class="form-control" id="set-kelurahan" value="${settings.kelurahan || ''}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kecamatan</label>
-                <input class="form-control" id="set-kecamatan" value="${settings.kecamatan || ''}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kota / Kabupaten</label>
-                <input class="form-control" id="set-kota" value="${settings.kota || ''}">
-              </div>
-              <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
-            </form>
-          </div>
-        </div>
-
-        <!-- System Stats -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">📊 Statistik Sistem</h3>
-          </div>
-          <div class="card-body" style="padding:0">
-            ${[
-              ['👥 Total Pengguna',    totalUsers,     '/admin/pengguna'],
-              ['📋 Total Laporan',     totalReports,   '/laporan'],
-              ['📅 Total Jadwal',      totalSchedules, '/jadwal'],
-              ['🏷️ Total Kategori',    totalCats,      '/admin/kategori'],
-              ['📢 Total Pengumuman',  totalAnns,      '/pengumuman'],
-            ].map(([label, val, route]) => `
-              <div class="list-item" onclick="Router.navigate('${route}')">
-                <div class="list-item-content">
-                  <div class="list-item-title">${label}</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <strong style="font-size:1.1rem">${val}</strong>
-                  <span style="color:var(--color-text-muted)">›</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <!-- User Role Overview -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">🎭 Distribusi Peran</h3>
-            <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/pengguna')">Kelola →</button>
-          </div>
-          <div class="card-body">
-            ${['warga','pimpinan','admin'].map(role => {
-              const count = DB.Users.getAll().filter(u => u.role === role).length;
-              const pct   = totalUsers ? Math.round(count / totalUsers * 100) : 0;
-              return `
-                <div style="margin-bottom:0.875rem">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="badge ${roleBadgeClass(role)}">${roleLabel(role)}</span>
-                    <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} akun (${pct}%)</span>
+          <!-- RT Info Card -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">🏘️ Informasi Wilayah</h3>
+            </div>
+            <div class="card-body">
+              <form id="settings-form">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+                  <div class="form-group">
+                    <label class="form-label">Nama RT</label>
+                    <input class="form-control" id="set-rt" value="${settings.rtName || 'RT 05'}">
                   </div>
-                  <div class="progress-bar">
-                    <div class="progress-fill" style="width:${pct}%"></div>
+                  <div class="form-group">
+                    <label class="form-label">Nama RW</label>
+                    <input class="form-control" id="set-rw" value="${settings.rwName || 'RW 02'}">
                   </div>
                 </div>
-              `;
-            }).join('')}
+                <div class="form-group">
+                  <label class="form-label">Kelurahan</label>
+                  <input class="form-control" id="set-kelurahan" value="${settings.kelurahan || ''}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kecamatan</label>
+                  <input class="form-control" id="set-kecamatan" value="${settings.kecamatan || ''}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Kota / Kabupaten</label>
+                  <input class="form-control" id="set-kota" value="${settings.kota || ''}">
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Simpan Pengaturan</button>
+              </form>
+            </div>
           </div>
-        </div>
 
-        <!-- Report Status Overview -->
-        <div class="card mb-4">
-          <div class="card-header">
-            <h3 style="font-size:0.9375rem;font-weight:700">📋 Status Laporan</h3>
-            <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/rekap')">Rekap →</button>
+          <!-- System Stats -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">📊 Statistik Sistem</h3>
+            </div>
+            <div class="card-body" style="padding:0">
+              ${[
+                ['👥 Total Pengguna',    totalUsers,     '/admin/pengguna'],
+                ['📋 Total Laporan',     totalReports,   '/laporan'],
+                ['📅 Total Jadwal',      totalSchedules, '/jadwal'],
+                ['🏷️ Total Kategori',    totalCats,      '/admin/kategori'],
+                ['📢 Total Pengumuman',  totalAnns,      '/pengumuman'],
+              ].map(([label, val, route]) => `
+                <div class="list-item" onclick="Router.navigate('${route}')">
+                  <div class="list-item-content">
+                    <div class="list-item-title">${label}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <strong style="font-size:1.1rem">${val}</strong>
+                    <span style="color:var(--color-text-muted)">›</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
           </div>
-          <div class="card-body">
-            ${(() => {
-              const statusData = DB.Reports.countByStatus();
-              return ['menunggu','ditinjau','diproses','selesai','ditolak'].map(s => {
-                const count = statusData[s] || 0;
-                const pct   = totalReports ? Math.round(count / totalReports * 100) : 0;
+
+          <!-- User Role Overview -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">🎭 Distribusi Peran</h3>
+              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/pengguna')">Kelola →</button>
+            </div>
+            <div class="card-body">
+              ${['warga','pimpinan','admin'].map(role => {
+                const count = DB.Users.getAll().filter(u => u.role === role).length;
+                const pct   = totalUsers ? Math.round(count / totalUsers * 100) : 0;
                 return `
-                  <div style="margin-bottom:0.75rem">
+                  <div style="margin-bottom:0.875rem">
                     <div class="flex items-center justify-between mb-1">
-                      <span style="font-size:0.8125rem;font-weight:600">${statusIcon(s)} ${statusLabel(s)}</span>
-                      <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} (${pct}%)</span>
+                      <span class="badge ${roleBadgeClass(role)}">${roleLabel(role)}</span>
+                      <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} akun (${pct}%)</span>
                     </div>
                     <div class="progress-bar">
-                      <div class="progress-fill" style="width:${pct}%;background:${
-                        s==='selesai'?'var(--color-success)':s==='ditolak'?'var(--color-danger)':'var(--color-primary)'
-                      }"></div>
+                      <div class="progress-fill" style="width:${pct}%"></div>
                     </div>
                   </div>
                 `;
-              }).join('');
-            })()}
-          </div>
-        </div>
-
-        <!-- Danger Zone -->
-        <div class="card" style="border:1.5px solid var(--color-danger)">
-          <div class="card-header" style="background:var(--color-danger-light)">
-            <h3 style="font-size:0.9375rem;font-weight:700;color:var(--color-danger)">⚠️ Zona Berbahaya</h3>
-          </div>
-          <div class="card-body">
-            <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-bottom:1rem">
-              Tindakan di bawah ini tidak dapat dibatalkan. Gunakan dengan sangat hati-hati.
-            </p>
-            <div class="flex gap-2" style="flex-wrap:wrap">
-              <button class="btn btn-danger btn-sm" id="reset-reports-btn">🗑️ Hapus Semua Laporan</button>
-              <button class="btn btn-danger btn-sm" id="reset-notif-btn">🔔 Hapus Semua Notifikasi</button>
+              }).join('')}
             </div>
           </div>
-        </div>
 
-        <div style="height:1.5rem"></div>
+          <!-- Report Status Overview -->
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-size:0.9375rem;font-weight:700">📋 Status Laporan</h3>
+              <button class="btn btn-outline btn-sm" onclick="Router.navigate('/admin/rekap')">Rekap →</button>
+            </div>
+            <div class="card-body">
+              ${(() => {
+                const statusData = DB.Reports.countByStatus();
+                return ['menunggu','ditinjau','diproses','selesai','ditolak'].map(s => {
+                  const count = statusData[s] || 0;
+                  const pct   = totalReports ? Math.round(count / totalReports * 100) : 0;
+                  return `
+                    <div style="margin-bottom:0.75rem">
+                      <div class="flex items-center justify-between mb-1">
+                        <span style="font-size:0.8125rem;font-weight:600">${statusIcon(s)} ${statusLabel(s)}</span>
+                        <span style="font-size:0.8125rem;color:var(--color-text-secondary)">${count} (${pct}%)</span>
+                      </div>
+                      <div class="progress-bar">
+                        <div class="progress-fill" style="width:${pct}%;background:${
+                          s==='selesai'?'var(--color-success)':s==='ditolak'?'var(--color-danger)':'var(--color-primary)'
+                        }"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('');
+              })()}
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="card" style="border:1.5px solid var(--color-danger)">
+            <div class="card-header" style="background:var(--color-danger-light)">
+              <h3 style="font-size:0.9375rem;font-weight:700;color:var(--color-danger)">⚠️ Zona Berbahaya</h3>
+            </div>
+            <div class="card-body">
+              <p style="font-size:0.875rem;color:var(--color-text-secondary);margin-bottom:1rem">
+                Tindakan di bawah ini tidak dapat dibatalkan. Gunakan dengan sangat hati-hati.
+              </p>
+              <div class="flex gap-2" style="flex-wrap:wrap">
+                <button class="btn btn-danger btn-sm" id="reset-reports-btn">🗑️ Hapus Semua Laporan</button>
+                <button class="btn btn-danger btn-sm" id="reset-notif-btn">🔔 Hapus Semua Notifikasi</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     `);
 

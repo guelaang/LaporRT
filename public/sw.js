@@ -6,7 +6,7 @@
  * - /js/config.js  : selalu network-first (agar perubahan environment variable langsung berlaku)
  * Naikkan CACHE_VERSION setiap kali ada perubahan file agar pengguna menerima pembaruan.
  */
-const CACHE_VERSION = 'v3.0.0';
+const CACHE_VERSION = 'v3.0.1';
 const STATIC_CACHE = 'laporrt-static-' + CACHE_VERSION;
 
 const STATIC_ASSETS = [

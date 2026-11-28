@@ -21,7 +21,7 @@ const Absensi = (() => {
     document.getElementById('page-content').innerHTML = `
       <div class="page-section">
         <a href="#/jadwal" class="btn btn-ghost btn-sm" style="margin-bottom:.5rem">← Kembali</a>
-        <h2 style="font-size:1.125rem;font-weight:800">✅ Absensi: ${Utils.esc(s.title)}</h2>
+        <h2 class="page-title">✅ Absensi: ${Utils.esc(s.title)}</h2>
         <p style="color:var(--color-text-secondary);font-size:.875rem">${Utils.formatDate(s.date)} · ${Utils.esc(s.time)} · ${Utils.esc(s.location)}${s.quota ? ` · Kuota ${parts.length}/${s.quota}` : ''}</p>
         <div class="card" style="margin-top:1rem"><div class="card-body">
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
@@ -70,7 +70,7 @@ const Absensi = (() => {
     const rows = rekap();
     document.getElementById('page-content').innerHTML = `
       <div class="page-section">
-        <div class="section-header"><h2 style="font-size:1.125rem;font-weight:800">👥 Rekap Partisipasi Warga</h2>
+        <div class="section-header"><h2 class="page-title">👥 Rekap Partisipasi Warga</h2>
           <button class="btn btn-secondary btn-sm" id="rk-csv">⬇️ Unduh CSV</button></div>
         <div class="card"><div class="card-body" style="overflow-x:auto"><table class="mod-table">
           <thead><tr><th>Warga</th><th>Terdaftar</th><th>Hadir</th><th>Kehadiran</th></tr></thead><tbody>

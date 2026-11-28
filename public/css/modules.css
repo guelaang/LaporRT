@@ -19,6 +19,6 @@
 .att-alpa input:checked+span{background:var(--color-danger-light);border-color:var(--color-danger);color:var(--color-danger-text)}
 .bar{display:inline-block;width:70%;height:8px;background:var(--color-bg-gray);border-radius:999px;vertical-align:middle;overflow:hidden}
 .bar>div{height:100%;background:var(--color-primary)}
-.ex-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem}
+.ex-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--grid-gap,.75rem)}
 .ex-stats>div{background:var(--color-primary-pale);border-radius:var(--radius-md,10px);padding:.9rem;text-align:center}
 .ex-stats b{display:block;font-size:1.5rem;color:var(--color-primary-dark)}.ex-stats span{font-size:.75rem;color:var(--color-text-secondary)}
